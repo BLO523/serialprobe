@@ -17,6 +17,30 @@ It uses only DLLs that already ship with Windows (`Msftedit.dll` is loaded from 
 
 Grab `serialprobe.exe` from the [latest release](https://github.com/BLO523/serialprobe/releases/latest). Put it anywhere and double-click it. That is the whole install guide.
 
+Or, if you like one-liners:
+
+PowerShell:
+
+```powershell
+irm https://github.com/BLO523/serialprobe/releases/latest/download/serialprobe.exe -OutFile "$env:LOCALAPPDATA\Microsoft\WindowsApps\serialprobe.exe"; Unblock-File "$env:LOCALAPPDATA\Microsoft\WindowsApps\serialprobe.exe"
+```
+
+cmd (Windows 10 1803+ and Windows 11 already ship `curl.exe`):
+
+```bat
+curl -L -o "%LOCALAPPDATA%\Microsoft\WindowsApps\serialprobe.exe" https://github.com/BLO523/serialprobe/releases/latest/download/serialprobe.exe
+```
+
+That drops the exe into a folder that is already on your PATH, so a new terminal can run `serialprobe -l`, `serialprobe -j`, and so on. The PowerShell line also clears the "downloaded from the internet" flag for you. For the cmd line, if SmartScreen shows "Windows protected your PC" on first run, clear the flag once with this in PowerShell (or right-click the exe -> Properties -> Unblock), then run it again:
+
+```powershell
+Unblock-File "$env:LOCALAPPDATA\Microsoft\WindowsApps\serialprobe.exe"
+```
+
+Rerun the same line to update. Delete the exe to uninstall. That is it.
+
+If `irm` on a very old PowerShell complains about SSL/TLS, use the cmd one-liner instead.
+
 The build is 32-bit x86. It runs on both 32-bit and 64-bit Windows 10/11 (64-bit goes through WOW64). If you want a native x64 build, see [Build](#build).
 
 ## GUI

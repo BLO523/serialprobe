@@ -21,6 +21,25 @@
 | `build.bat` | 一键构建（MSVC Build Tools，静态 CRT；默认 x86，`build.bat x64` 可出 x64 版） |
 | `README.zh-CN.md` | 本中文说明（详细）；英文简介见 `README.md` |
 
+## 一行安装（Windows 10/11）
+
+不想手动下载的话，直接一行命令装到 `%LOCALAPPDATA%\Microsoft\WindowsApps`（该目录默认已在用户 PATH 中，无管理员权限）：
+
+PowerShell：
+
+```powershell
+irm https://github.com/BLO523/serialprobe/releases/latest/download/serialprobe.exe -OutFile "$env:LOCALAPPDATA\Microsoft\WindowsApps\serialprobe.exe"; Unblock-File "$env:LOCALAPPDATA\Microsoft\WindowsApps\serialprobe.exe"
+```
+
+cmd（Win10 1803+ / Win11 自带 `curl.exe`）：
+
+```bat
+curl -L -o "%LOCALAPPDATA%\Microsoft\WindowsApps\serialprobe.exe" https://github.com/BLO523/serialprobe/releases/latest/download/serialprobe.exe
+```
+
+之后新开终端即可 `serialprobe -l` / `serialprobe -j`；重跑同一行即升级，删掉该 exe 即卸载。PowerShell 版已顺带 `Unblock-File` 清除"来自 Internet"标记；cmd 版若首次运行弹 SmartScreen，可在 PowerShell 里执行一次 `Unblock-File "$env:LOCALAPPDATA\Microsoft\WindowsApps\serialprobe.exe"`（或右键 exe → 属性 → 解除锁定）。很老的 PowerShell 上 `irm` 若报 SSL/TLS 错误，改用 cmd 那一行即可。
+
+
 ## 图形界面（全英文）
 
 双击 `serialprobe.exe`（或运行 `serialprobe.exe -g`）即可打开 **SerialProbe — Serial Monitor**，默认窗口 1220×800，可自由缩放（最小 900×560）。
