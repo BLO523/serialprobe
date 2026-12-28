@@ -1,6 +1,6 @@
 # SerialProbe
 
-*I built this because I wanted to see what my microcontroller was mumbling.*
+*I'm a beginner, so be kind. I didn't want to use the serial monitor that comes with my IDE, and I like GUIs, so I wanted a standalone one. So I made my own: small, open source, and lightweight.*
 
 **SerialProbe 2.1.0** is a tiny serial port probe and serial monitor for Windows. One `.exe`. No installer, no runtime, no framework, no telemetry.
 
