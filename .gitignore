@@ -1,0 +1,19 @@
+# Build intermediates
+*.obj
+*.res
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.tlog
+
+# Local build output (the release binary lives on the Releases page)
+/serialprobe.exe
+/serialprobe-demo.exe
+/_test/
+
+# Editors / OS noise
+.vs/
+.vscode/
+Thumbs.db
+desktop.ini
